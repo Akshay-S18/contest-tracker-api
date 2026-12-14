@@ -9,7 +9,7 @@ def get_user_info(handle:str) -> dict:
         timeout=10,
     )
     response.raise_for_status()
-    data.response.json()
+    data=response.json()
 
     if data["status"]!="OK":
         raise ValueError(data.get("comment","Codeforces API error"))
@@ -17,4 +17,4 @@ def get_user_info(handle:str) -> dict:
     return data["result"][0]
 
 if __name__=="__main__":
-    print(get_user_info("Akshay1810"))
+    print(get_user_info("AkshayS1810"))
